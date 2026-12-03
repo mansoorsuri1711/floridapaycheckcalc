@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 24, 24, 27;
+  --background-start-rgb: 255, 255, 255;
+  --background-end-rgb: 243, 247, 248;
+  --accent: #2ec4b6;
+  --sunrise: #f08020;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: rgb(var(--background-start-rgb));
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+footer {
+  contain: layout;
+}
+
+.download-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.download-btn:hover {
+  transform: translateY(-2px);
+}
+
+.download-btn:hover .download-icon {
+  animation: bounce 0.5s ease infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes float-glow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+    opacity: 0.75;
+  }
+}
+
+.site-atmosphere {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(46, 196, 182, 0.12), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 90% 0%, rgba(240, 128, 32, 0.08), transparent 50%),
+    linear-gradient(180deg, #ffffff 0%, #f3f7f8 45%, #ffffff 100%);
+  background-attachment: fixed;
+}
+
+.hero-glow {
+  animation: float-glow 8s ease-in-out infinite;
+}
